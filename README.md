@@ -2,6 +2,18 @@
 
 Choose one item from a visiting kingdom’s caravan on each eligible morning. In ordinary kingdoms the first daily visit is Day 16 by default, provided the giant gate is open. An optional setting lets the wagon arrive from the configured day while the gate is still closed.
 
+## Installation
+
+Get the released mod from [Thunderstore](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/DailyCaravan/).
+
+1. Open Thunderstore Mod Manager and select your **Super Fantasy Kingdom** profile.
+2. Install **Daily Caravan** with its listed dependencies, [BepInExPack](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/BepInExPack/) and [HideManagerGameObject_Config](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/HideManagerGameObject_Config/).
+3. Choose **Start modded** and continue an eligible kingdom.
+
+For save and reload details, build commands, and packaging instructions, see the [developer reference](docs/save-and-build.md). See the [contribution guide](CONTRIBUTING.md) to report an issue or propose a change.
+
+[Support GKJ Games on Ko-fi](https://ko-fi.com/gkj_games)
+
 ## Features
 
 - Pick one item from the visiting kingdom’s stock. The native merchant cards show each item’s effect and keywords. A white outline marks the card under the pointer or in focus.
@@ -16,6 +28,14 @@ Choose one item from a visiting kingdom’s caravan on each eligible morning. In
 4. Choose **Minimize** where available. Right-click or use controller **Cancel** (B on an Xbox controller) to reopen the offer. With a controller, focus returns to your last item. **No, thanks!** spends the day’s choice.
 5. To change the schedule after the first modded launch, edit `[Schedule]` in `BepInEx/config/sfk.dailycaravan.cfg` and restart the game. `FirstDay = 16` sets the earliest supplemental visit. `AllowBeforeGiantGate = false` keeps the gate requirement. Set it to `true` to allow daily visits while the gate is closed. The kingdom still needs a best day of at least 14 or a current day of at least 15. Native bookings and invitations keep their own dates.
 
+## Compatibility
+
+- Tested on Super Fantasy Kingdom **0.8.070**.
+- Standard and Forester’s Charter use the same unlock rules. Challenges keep their authored caravan dates, weekly bookings, and invitations.
+- Companion mods are optional. [Weekly Hermit](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/WeeklyHermit/) can share a dawn with the wagon, [Visitor Calendar](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/VisitorCalendar/) 0.1.2 or later reads both schedule settings when forecasting wagons and keeps previously missed days empty, and [Caravan Commissions](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CaravanCommissions/) handles its own orders and deliveries.
+- The wagon draws from the visiting kingdom’s item pool. If another mod changes the stock before a reload, the available cards can change. A pool with fewer than three distinct registered items shows fewer choices.
+- With [RightClickSkip](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/RightClickSkip/) 1.2.0, skipping the dawn caption still allows the scheduled visit. [MoreRelics](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/MoreRelics/) 1.1.0 adds relics to a separate pool.
+
 ## Screenshots
 
 ![Human kingdom caravan offer at 1× with Barrier outlined and its tooltip visible](docs/screenshots/current/human-caravan-1x.png)
@@ -28,20 +48,23 @@ Choose one item from a visiting kingdom’s caravan on each eligible morning. In
 
 Both captures use virtual controller input on game 0.8.070.
 
-## Compatibility
+## Development
 
-- Tested on Super Fantasy Kingdom **0.8.070**.
-- Standard and Forester’s Charter use the same unlock rules. Challenges keep their authored caravan dates, weekly bookings, and invitations.
-- Companion mods are optional. [Weekly Hermit](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/WeeklyHermit/) can share a dawn with the wagon, [Visitor Calendar](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/VisitorCalendar/) 0.1.2 or later reads both schedule settings when forecasting wagons and keeps previously missed days empty, and [Caravan Commissions](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/CaravanCommissions/) handles its own orders and deliveries.
-- The wagon draws from the visiting kingdom’s item pool. If another mod changes the stock before a reload, the available cards can change. A pool with fewer than three distinct registered items shows fewer choices.
-- With [RightClickSkip](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/RightClickSkip/) 1.2.0, skipping the dawn caption still allows the scheduled visit. [MoreRelics](https://thunderstore.io/c/super-fantasy-kingdom/p/ownlyme/MoreRelics/) 1.1.0 adds relics to a separate pool.
+Set the build inputs in the [contributor guide](CONTRIBUTING.md#build-and-test) before running the build or package commands.
 
-## Installation
+Build the [mod project](DailyCaravan.csproj) against the installed game and BepInEx profile. Set the MSBuild properties documented in the project when your install paths differ. See the [tests](tests) for available checks.
 
-1. Open Thunderstore Mod Manager and select your **Super Fantasy Kingdom** profile.
-2. Install **Daily Caravan** with its listed dependencies, [BepInExPack](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/BepInExPack/) and [HideManagerGameObject_Config](https://thunderstore.io/c/super-fantasy-kingdom/p/BepInEx/HideManagerGameObject_Config/).
-3. Choose **Start modded** and continue an eligible kingdom.
+~~~powershell
+dotnet build DailyCaravan.csproj -c Release
+python package.py
+~~~
 
-For save and reload details, build commands, and packaging instructions, see the [developer reference](docs/save-and-build.md). See the [contribution guide](CONTRIBUTING.md) to report an issue or propose a change.
+The [Thunderstore player guide](thunderstore/README.md) supplies the packaged README.
 
-[Support GKJ Games on Ko-fi](https://ko-fi.com/gkj_games)
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) for workflow and issue reports.
+
+## License and Credits
+
+See the [repository license](LICENSE) for the mod code. Game assets retain their respective ownership.
