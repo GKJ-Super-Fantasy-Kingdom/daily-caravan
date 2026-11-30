@@ -1,20 +1,26 @@
 # Current release
 
-Package `DailyCaravan`. Source manifest version `0.1.5`.
+- Status — Public release verified.
+- Package — DailyCaravan 0.1.6
+- Game — Super Fantasy Kingdom 0.8.070
+- ZIP filename — DailyCaravan-0.1.6.zip
+- ZIP SHA-256 — a5023ce409c9bbe9798fdb371bf6c920c9f70933380e20a3ff2356f316d68c22
+- DLL SHA-256 — 5fcb15d690a224ebb40b046d5e6920cd806b01ece637dd16822567615122c73f
+- Verified on — 2026-11-30
+- Evidence scope — Both kingdoms verified same-day visits and exactly one caravan item. Custom cadence and two fresh choices were checked in Undead.
+- Retirement coverage — [{"kingdom":"Human","mode":"regression","action":"run","assertions":["PASS both native visit offers resolved","PASS caravan granted one item"]},{"kingdom":"Undead","mode":"regression","action":"run","assertions":["PASS both native visit offers resolved","PASS caravan granted one item"]}]
+- Namespace — GKJ
+- Community — super-fantasy-kingdom
+- Category — mods
+- Listing URL — https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/DailyCaravan/
+- Source repository — https://github.com/GKJ-Super-Fantasy-Kingdom/daily-caravan
+- Source tag — v0.1.6
+- Source commit — 9c904b15d51113de0d48621b79570a056ad63911
 
-## Build and package inputs
+## Public readback
 
-- C# project and checks. [DailyCaravan.csproj](../../DailyCaravan.csproj) · [tests](../../tests)
-- Package manifest, icon, and recipe. [thunderstore/manifest.json](../../thunderstore/manifest.json) · [thunderstore/icon.png](../../thunderstore/icon.png) · [package.py](../../package.py)
-- Packaged README source. [thunderstore/README.md](../../thunderstore/README.md)
-- Approved screenshots. [docs/screenshots](../../docs/screenshots)
-- Working source license. [LICENSE](../../LICENSE)
-- Existing release and test receipts. [docs/store-listing-verification.md](../../docs/store-listing-verification.md) · [docs/verification/release-0.1.5.md](../../docs/verification/release-0.1.5.md)
-
-## Release record
-
-- Verified public version `0.1.5` in Super Fantasy Kingdom → Mods. [Thunderstore listing](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/DailyCaravan/)
-- Source tag `v0.1.5` at `10caa2386b199f23b95bd1274bb800b8e5673b95`. [GitHub tag](https://github.com/GKJ-Super-Fantasy-Kingdom/daily-caravan/tree/v0.1.5)
-- Exact public ZIP SHA-256 `887699b102fa1570d7334cf0da351d482aa07d0597fe855eabf5767149889ee8`.
-- Packaged DLL SHA-256 `4ff59bd5dc5ad1ad3ebc72db97bb58da61efdf1d5ed39a7031c7599c7bee0d0c`.
-- An isolated source rebuild matched the public DLL after normalizing build metadata. The ZIP hash identifies the distributed archive.
+- [Package recipe](../../package.py), [manifest](../../thunderstore/manifest.json), [player guide](../../thunderstore/README.md), [icon](../../thunderstore/icon.png), and original-code [MIT license](../../LICENSE).
+- The active listing, category, GitHub link, public ZIP SHA-256, and public icon SHA-256 matched the release inputs.
+- The published Details render the package guide. Verified 2 screenshot and card image URLs and 7 rendered mod links.
+- The background regression used an isolated copy of the full Test - Mods lineup and copied saves. Human used the defaults. Undead used the alternate cadence and worker cutoff.
+- Earlier release records are available in this file's Git history.
