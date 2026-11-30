@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6
+
+- Added a supplemental visit interval of 1–14 days, counted from the configured first day.
+- Added an option to use only native caravan bookings, invitations, and challenge dates.
+- Added a limit of 1–3 choices in fresh native item offers. Each visit still grants one item.
+- Made the startup message report the version from BepInEx plugin metadata.
+
 ## 0.1.5
 
 - Made the reward icons easier to read. A white stepped outline marks the card under the pointer or in focus.

@@ -14,6 +14,17 @@ Check(Visit.AddsVisit(16, 16, true, true, false), "ordinary eligible dawn");
 Check(!Visit.AddsVisit(20, 1, false, true, false), "locked gate");
 Check(!Visit.AddsVisit(2, 1, true, false, false), "locked caravan progression");
 Check(!Visit.AddsVisit(20, 1, true, true, true), "challenge receives only native bookings");
+Check(Enumerable.Range(15, 9).Where(day => Visit.AddsVisit(day, 16, true, true, false, intervalDays: 3))
+        .SequenceEqual(new[] { 16, 19, 22 }),
+    "a three-day schedule is anchored to FirstDay");
+Check(!Visit.AddsVisit(17, 16, true, true, false, intervalDays: 3) &&
+       Visit.AddsVisit(19, 16, true, true, false, intervalDays: 3),
+    "unlocking after an earlier due date waits for the next scheduled dawn");
+Check(Visit.AddsVisit(30, 16, true, true, false, intervalDays: 14) &&
+      !Visit.AddsVisit(29, 16, true, true, false, intervalDays: 14),
+    "the two-week cadence skips intervening mornings");
+Check(!Visit.AddsVisit(16, 16, true, true, false, supplementalEnabled: false),
+    "native-only mode suppresses supplemental arrivals on a due date");
 
 var config = @"C:\Users\user\AppData\Roaming\Thunderstore Mod Manager\DataFolder\SuperFantasyKingdom\profiles\GKJ - Controller Test\BepInEx\config";
 var runHash = new string('a', 64);
@@ -74,6 +85,12 @@ Check(OfferPool.Registered(null, available.Contains, out distinct).Count == 0 &&
     "an unavailable kingdom pool has zero card slots");
 var single = OfferPool.Registered(new List<string>{"Coinbag", "Coinbag"}, available.Contains, out distinct);
 Check(single.Count == 2 && distinct == 1, "duplicate-only stock supplies one distinct card");
+Check(OfferPool.ChoiceCount(3, 5, 1) == 1 && OfferPool.ChoiceCount(3, 5, 2) == 2 &&
+      OfferPool.ChoiceCount(3, 5, 3) == 3,
+    "native stock respects each configured choice count");
+Check(OfferPool.ChoiceCount(3, 0, 2) == 0 && OfferPool.ChoiceCount(3, 1, 2) == 1 &&
+      OfferPool.ChoiceCount(2, 5, 3) == 2,
+    "choice setting cannot expand a smaller pool or another draw cap");
 arrival = new Arrival();
 visit = new Visit { kingdom = 42 };
 arrival.Request(visit, kingdom: 2);
@@ -107,6 +124,19 @@ arrival.Request(visit, 6, VisitOrigin.Invitation);
 arrival.Request(visit, origin: VisitOrigin.Daily);
 Check(visit.origin == VisitOrigin.Invitation && visit.kingdom == 4 && visit.ResumeWithoutBooking,
     "the first invitation survives a shared dawn and a raised threshold");
+foreach (VisitOrigin origin in new[] { VisitOrigin.Booking, VisitOrigin.Invitation })
+{
+    visit = new Visit();
+    arrival = new Arrival();
+    if (Visit.AddsVisit(16, 16, true, true, false, supplementalEnabled: false))
+        arrival.Request(visit, origin: VisitOrigin.Daily);
+    Check(!arrival.Pending, "native-only dawn starts without a supplemental visit before " + origin);
+    arrival.Request(visit, origin: origin);
+    Check(visit.origin == origin && arrival.Take(visit, busy: true) == ArrivalAction.Wait &&
+          arrival.Take(visit, busy: false) == ArrivalAction.StartVisit &&
+          arrival.Take(visit, busy: false) == ArrivalAction.Wait,
+        "native-only " + origin + " waits behind the Hermit and dispatches once");
+}
 
 int effects = 0;
 Check(!visit.GrantProviderReward("Charm", () => false) && !visit.Finished, "provider veto leaves the card available");

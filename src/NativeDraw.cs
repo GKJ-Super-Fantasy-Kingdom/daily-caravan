@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -30,10 +29,10 @@ namespace DailyCaravan
             if (target + 1 >= code.Count) return code;
 
             var unique = il.DeclareLocal(typeof(int));
-            // Leave the requested card count and the game's RNG, card creation and callbacks intact.
+            // Cap fresh draws only. Reroll(false) still renders the existing m_Chosen.
             code.InsertRange(target + 1, new[] {
                 new CodeInstruction(OpCodes.Ldloc, unique),
-                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Math), nameof(Math.Min), new[] {typeof(int), typeof(int)}))
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(NativeDraw), nameof(ChoiceCount)))
             });
             code.InsertRange(fetch + 1, new[] {
                 new CodeInstruction(OpCodes.Ldloca, unique),
@@ -44,5 +43,8 @@ namespace DailyCaravan
 
         private static List<string> Registered(List<string> items, out int distinct) =>
             OfferPool.Registered(items, id => AddressablesManager.Instance.GetItem(id) != null, out distinct);
+
+        private static int ChoiceCount(int requested, int distinct) =>
+            OfferPool.ChoiceCount(requested, distinct, DailyCaravanPlugin.Instance?.ChoicesPerOffer ?? 3);
     }
 }

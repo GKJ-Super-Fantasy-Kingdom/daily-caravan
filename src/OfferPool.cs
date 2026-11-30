@@ -5,6 +5,9 @@ namespace DailyCaravan
 {
     internal static class OfferPool
     {
+        internal static int ChoiceCount(int requested, int distinct, int configured) =>
+            Math.Min(requested, Math.Min(distinct, configured));
+
         // Keep order and multiplicity: providers may express weights by repeating IDs.
         internal static List<string> Registered(List<string> pool, Func<string, bool> resolves, out int distinct)
         {

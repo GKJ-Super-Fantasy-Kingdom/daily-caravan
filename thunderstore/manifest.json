@@ -1,8 +1,8 @@
 {
   "name": "DailyCaravan",
-  "version_number": "0.1.5",
+  "version_number": "0.1.6",
   "website_url": "https://github.com/GKJ-Super-Fantasy-Kingdom/daily-caravan",
-  "description": "Get one caravan item per eligible day from Day 16 by default. Set an earlier or later start, and choose whether the giant gate must be open.",
+  "description": "Pick one caravan item per visit. Configure when supplemental caravans arrive, whether they need the giant gate, and how many native items they offer.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2305",
     "BepInEx-HideManagerGameObject_Config-5.4.2304"

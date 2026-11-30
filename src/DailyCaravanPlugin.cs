@@ -10,12 +10,15 @@ using UnityEngine;
 
 namespace DailyCaravan
 {
-    [BepInPlugin("sfk.dailycaravan", "Daily Caravan", "0.1.5")]
+    [BepInPlugin("sfk.dailycaravan", "Daily Caravan", "0.1.6")]
     public sealed class DailyCaravanPlugin : BaseUnityPlugin
     {
         internal static DailyCaravanPlugin Instance;
         private ConfigEntry<int> firstDay;
         private ConfigEntry<bool> allowBeforeGiantGate;
+        private ConfigEntry<int> visitIntervalDays;
+        private ConfigEntry<bool> enableSupplementalVisits;
+        private ConfigEntry<int> choicesPerOffer;
         private Harmony patches;
         private GameDataManager scene;
         private int day;
@@ -27,6 +30,7 @@ namespace DailyCaravan
         internal Guest LastGuest;
         private Arrival arrival = new Arrival();
         internal bool Launching { get; private set; }
+        internal int ChoicesPerOffer => choicesPerOffer.Value;
 
         private void Awake()
         {
@@ -36,13 +40,21 @@ namespace DailyCaravan
                 new AcceptableValueRange<int>(1, 999)));
             allowBeforeGiantGate = Config.Bind("Schedule", "AllowBeforeGiantGate", false,
                 "Allow supplemental caravans before the giant gate opens. FirstDay and the game's caravan progression check still apply.");
+            visitIntervalDays = Config.Bind("Schedule", "VisitIntervalDays", 1, new ConfigDescription(
+                "Days between supplemental visits, counted from FirstDay. Missed dates do not shift the schedule.",
+                new AcceptableValueRange<int>(1, 14)));
+            enableSupplementalVisits = Config.Bind("Schedule", "EnableSupplementalVisits", true,
+                "Add supplemental caravans on eligible mornings. Native bookings, invitations and challenge dates still apply when false.");
+            choicesPerOffer = Config.Bind("Offers", "ChoicesPerOffer", 3, new ConfigDescription(
+                "Maximum choices in a fresh native item draw. A visit grants one item. Other mods can supply their own offers.",
+                new AcceptableValueRange<int>(1, 3)));
             patches = new Harmony("sfk.dailycaravan");
             try
             {
                 patches.PatchAll(typeof(DailyCaravanPlugin).Assembly);
                 DaytimeManager.OnMorningStart += Morning;
                 OverlayManager.OnOverlayMinimize += CaravanOfferPresentation.OnMinimize;
-                Logger.LogInfo("Daily Caravan 0.1.3 ready.");
+                Logger.LogInfo($"{Info.Metadata.Name} {Info.Metadata.Version} ready.");
             }
             catch
             {
@@ -156,7 +168,8 @@ namespace DailyCaravan
             if (!EnterDay()) return;
             if (DailyCaravan.Visit.AddsVisit(today, firstDay.Value,
                     allowBeforeGiantGate.Value || RaceDataManager.Instance.HasRaceEventFlag(RaceEvent.GateOpened),
-                    WorldManager.Instance.HasUnlockedCaravans(), MainManager.Instance.IsChallenge()))
+                    WorldManager.Instance.HasUnlockedCaravans(), MainManager.Instance.IsChallenge(),
+                    visitIntervalDays.Value, enableSupplementalVisits.Value))
                 Request(VisitOrigin.Daily);
         }
 

@@ -65,9 +65,11 @@ namespace DailyCaravan
             return true;
         }
 
-        internal static bool AddsVisit(int day, int firstDay, bool gateAllowed, bool caravansUnlocked, bool challenge)
+        internal static bool AddsVisit(int day, int firstDay, bool gateAllowed, bool caravansUnlocked, bool challenge,
+            int intervalDays = 1, bool supplementalEnabled = true)
         {
-            return !challenge && gateAllowed && caravansUnlocked && day >= firstDay;
+            return supplementalEnabled && !challenge && gateAllowed && caravansUnlocked &&
+                day >= firstDay && (day - firstDay) % intervalDays == 0;
         }
 
         internal static int VisitingKingdom(int seed, int day, int home)
