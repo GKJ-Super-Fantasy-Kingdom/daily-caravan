@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace DailyCaravan
 {
-    [BepInPlugin("sfk.dailycaravan", "Daily Caravan", "0.1.6")]
+    [BepInPlugin("sfk.dailycaravan", "Daily Caravan", "0.1.7")]
     public sealed class DailyCaravanPlugin : BaseUnityPlugin
     {
         internal static DailyCaravanPlugin Instance;
@@ -34,6 +34,15 @@ namespace DailyCaravan
 
         private void Awake()
         {
+            const string testedGameVersion = "0.8.071";
+            var runningGameVersion = UnityEngine.Application.version;
+            if (!System.Version.TryParse(runningGameVersion, out var gameVersion) ||
+                gameVersion > new System.Version(testedGameVersion))
+            {
+                Logger.LogWarning($"Super Fantasy Kingdom {runningGameVersion} is untested for this mod. " +
+                    $"Last tested on {testedGameVersion}. If you encounter an issue while playing with this mod, report it at https://github.com/GKJ-Super-Fantasy-Kingdom/daily-caravan/issues");
+            }
+
             Instance = this;
             firstDay = Config.Bind("Schedule", "FirstDay", 16, new ConfigDescription(
                 "Earliest ordinary kingdom day for supplemental caravans. Caravan progression still applies.",

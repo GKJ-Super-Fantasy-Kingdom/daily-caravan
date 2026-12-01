@@ -31,6 +31,8 @@ For save and reload details, build commands, and packaging instructions, see the
 
 ## Compatibility
 
+This release was checked in the combined Human and Undead lineup on Super Fantasy Kingdom **0.8.071** (Steam build 27039786).
+
 - Tested on Super Fantasy Kingdom **0.8.070**.
 - Standard and Forester’s Charter use the same unlock rules. Challenges keep their authored caravan dates, weekly bookings, and invitations.
 - Companion mods are optional. [Weekly Hermit](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/WeeklyHermit/) can share a dawn with the wagon. [Visitor Calendar](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/VisitorCalendar/) 0.1.2 reads the start day and gate setting. Accurate forecasts for custom intervals and native-only mode require a calendar build that supports the new schedule keys.

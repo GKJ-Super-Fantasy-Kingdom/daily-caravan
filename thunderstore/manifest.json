@@ -1,6 +1,6 @@
 {
   "name": "DailyCaravan",
-  "version_number": "0.1.6",
+  "version_number": "0.1.7",
   "website_url": "https://github.com/GKJ-Super-Fantasy-Kingdom/daily-caravan",
   "description": "Pick one caravan item per visit. Configure when supplemental caravans arrive, whether they need the giant gate, and how many native items they offer.",
   "dependencies": [
